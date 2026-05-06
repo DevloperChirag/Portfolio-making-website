@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Name - Portfolio">
+    <title>{{firstname+lastname}} - Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_01.css') }}">
+
+</head>
+<body class = "bg-image">
+    <!-- Navbar -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm {{firstname+" "+lastname}}</h1>
+            <p>I am a passionate {{profession}}</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-container">
+            <h2>About Me</h2>
+            <p>Welcome to my portfolio! I am a {{profession}} with experience in {{skills}}. I enjoy creating solutions that are not only functional but also intuitive and user-friendly.</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <img src="{{ url_for('static', filename='uploads/' + image)}}" alt="Project 1">
+                    <h3>{{project}}</h3>
+                    <p>{{project_desc}}</p><br>
+                    <a href="{{project_link}}" target="_blank" >View Project</a>
+                </div>
+                <!-- Add more projects here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-container">
+            <h2>Contact</h2>
+            <p>If you'd like to get in touch with me, feel free to drop me a message or connect via email!</p>
+            <form action="mailto:{{email}}" method="post" enctype="text/plain">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 {{firstname+" "+lastname}}. All rights reserved.</p>
+        <ul>
+            <li><a href="{{linkedIn_link}}" target="_blank">LinkedIn</a></li>
+            <li><a href="{{github_link}}" target="_blank">GitHub</a></li>
+        </ul>
+    </footer>
+
+    <script src="{{url_for('static', filename = 'js/script_01.js')}}"></script>
+</body>
+</html>

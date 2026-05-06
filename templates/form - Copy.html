@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="https://th.bing.com/th/id/OIP.r1r89CegX58pdMhx4-aCUQHaEN?w=286&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" type="image/x-icon">
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <title>Form</title>
+  </head>
+  <body
+    style="
+      z-index: -1;
+      width: 100%;
+      background-image: url(../static/bg_02.jpg);
+      background-repeat: repeat-y;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    "
+  >
+    <h1
+      class="d-flex flex-column justify-content-center align-items-center p-2"
+    >
+      Fill the Form
+    </h1>
+    <form
+      action="/upload"
+      method="POST"
+      enctype="multipart/form-data"
+      class="d-flex flex-column justify-content-center align-items-center"
+    >
+      <!-- Personal details  -->
+      <div id="personalDetails">
+        <div class="mb-3">
+          <label for="firstname" class="form-label">Firstname:</label>
+          <input
+            type="text"
+            class="form-control border border-secondary"
+            name="firstname"
+            id="firstname"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="lastname" class="form-label">Lastname</label>
+          <input
+            type="text"
+            class="form-control border border-secondary"
+            name="lastname"
+            id="lastname"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="phoneNumber" class="form-label">Phone Number</label>
+          <input
+            type="text"
+            class="form-control border border-secondary"
+            name="phoneNumber"
+            id="phoneNumber"
+            required
+          />
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="forward1()">Next</button>
+      </div>
+      <!-- Professional details  -->
+
+      <div id="professionalDetails" style="display: none">
+        <div class="mb-3">
+          <label for="Profession" class="form-label">Your Profession</label>
+          <input
+            type="text"
+            class="form-control"
+            name="profession"
+            id="profession"
+            required
+          />
+        </div>
+        <div>
+          <label for="skills" class="form-label">Skills</label>
+          <input
+            type="text"
+            class="form-control"
+            name="skills"
+            id="skills"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input
+            type="email"
+            class="form-control border border-secondary"
+            name="email"
+            id="email"
+            aria-describedby="emailHelp"
+            required
+          />
+          <div id="emailHelp" class="form-text">
+            We'll never share your email with anyone else.
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="backward1()">Back</button>
+        <button type="button" class="btn btn-secondary" onclick="forward2()">Next</button>
+      </div>
+
+      <!-- Project Details -->
+      <div id="projectDetails" style="display: none">
+        <div class="mb-3">
+          <label for="project" class="form-label">Project Name</label>
+          <input type="text" class="form-control" name="project" id="project" />
+        </div>
+        <div class="mb-3">
+          <label for="file" class="form-label">Project Image:</label>
+          <input
+            type="file"
+            class="form-control border border-secondary"
+            accept="image/*"
+            name="file"
+            id="file"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="project_desc" class="form-label"
+            >Project Description</label
+          >
+          <input
+            type="text"
+            class="form-control border border-secondary"
+            name="project_desc"
+            id="project_desc"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="project_link" class="form-label">Project Link</label>
+          <input
+            type="text"
+            class="form-control border border-secondary"
+            name="project_link"
+            id="project_link"
+          />
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="backward2()">Back</button>
+        <button type="button" class="btn btn-secondary" onclick="forward3()">Next</button>
+      </div>
+
+      <!-- Social Links -->
+      <div id="socialDetails" style="display: none">
+        <div class="mb-3">
+          <label for="LinkedIn_link" class="form-label">Linkedin Link</label>
+          <input
+            type="text"
+            class="form-control border border-secondary"
+            name="LinkedIn_link"
+            id="LinkedIn_link"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="github_Link" class="form-label">Github Link</label>
+          <input
+            type="text"
+            class="form-control border border-secondary"
+            name="github_Link"
+            id="github_Link"
+          />
+        </div>
+
+        <button class="btn btn-secondary" onclick="backward3()">Back</button>
+      </div>
+      <button
+        id="submitButton"
+        type="submit"
+        class="btn btn-secondary"
+        style="display: none"
+      >
+        Submit
+      </button>
+    </form>
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      function forward1() {
+        document.getElementById("personalDetails").style.display = "none";
+        document.getElementById("professionalDetails").style.display = "block";
+      }
+      function forward2() {
+        document.getElementById("projectDetails").style.display = "block";
+        document.getElementById("professionalDetails").style.display = "none";
+      }
+      function forward3() {
+        document.getElementById("projectDetails").style.display = "none";
+        document.getElementById("socialDetails").style.display = "block";
+        document.getElementById("submitButton").style.display = "block";
+      }
+      function backward3() {
+        document.getElementById("projectDetails").style.display = "block";
+        document.getElementById("socialDetails").style.display = "none";
+        document.getElementById("submitButton").style.display = "none";
+      }
+      function backward2() {
+        document.getElementById("projectDetails").style.display = "none";
+        document.getElementById("professionalDetails").style.display = "block";
+      }
+      function backward1() {
+        document.getElementById("personalDetails").style.display = "block";
+        document.getElementById("professionalDetails").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
